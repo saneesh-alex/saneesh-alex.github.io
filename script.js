@@ -1,55 +1,36 @@
-// Experience: show or hide every role at once
-const roles = [...document.querySelectorAll(".feeder")];
-const toggleAll = document.getElementById("toggle-all");
+document.documentElement.classList.add("js");
 
-function updateToggle() {
-  const allOpen = roles.every((role) => role.open);
-  toggleAll.textContent = allOpen ? "Hide all details" : "Show all details";
+// Phone menu
+const menuButton = document.querySelector(".menu-button");
+const menu = document.getElementById("menu");
+
+function setMenu(open) {
+  menu.classList.toggle("is-open", open);
+  menuButton.setAttribute("aria-expanded", String(open));
+  menuButton.textContent = open ? "Close" : "Menu";
 }
 
-toggleAll.hidden = false;
-toggleAll.addEventListener("click", () => {
-  const open = !roles.every((role) => role.open);
-  roles.forEach((role) => { role.open = open; });
-  updateToggle();
+menuButton.addEventListener("click", () => setMenu(!menu.classList.contains("is-open")));
+menu.addEventListener("click", (event) => {
+  if (event.target.closest("a")) setMenu(false);
 });
-roles.forEach((role) => role.addEventListener("toggle", updateToggle));
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && menu.classList.contains("is-open")) {
+    setMenu(false);
+    menuButton.focus();
+  }
+});
 
-// Printing the page includes every role
-window.addEventListener("beforeprint", () => roles.forEach((role) => { role.open = true; }));
-
-// Contact: copy the email address
-const copyButton = document.getElementById("copy-email");
-const statusText = document.getElementById("status");
-
-if (navigator.clipboard) {
-  copyButton.hidden = false;
-  copyButton.addEventListener("click", async () => {
-    let message = "Email copied";
-    try {
-      await navigator.clipboard.writeText("sannalex627@gmail.com");
-    } catch {
-      message = "Couldn't copy. Select the address instead.";
-    }
-    copyButton.textContent = message;
-    statusText.textContent = message;
-    setTimeout(() => {
-      copyButton.textContent = "Copy email";
-      statusText.textContent = "";
-    }, 2500);
-  });
-}
-
-// Top bar: mark the section being read
-const links = [...document.querySelectorAll(".bar nav a")];
+// Highlight the section being read
+const links = [...menu.querySelectorAll("a")];
 const sections = links.map((link) => document.querySelector(link.getAttribute("href")));
 
 function markSection() {
-  const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
   let current = -1;
   sections.forEach((section, i) => {
-    if (section.getBoundingClientRect().top < window.innerHeight * 0.4) current = i;
+    if (section.getBoundingClientRect().top < window.innerHeight * 0.35) current = i;
   });
+  const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
   if (atEnd) current = sections.length - 1;
   links.forEach((link, i) => {
     if (i === current) link.setAttribute("aria-current", "true");
