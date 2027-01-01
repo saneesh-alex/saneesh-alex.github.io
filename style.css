@@ -51,6 +51,7 @@ h3 { font-size: 1.25rem; }
 .hero h1 { color: var(--accent); font-size: clamp(2.5rem, 1.6rem + 3.6vw, 4.25rem); line-height: 1.05; letter-spacing: -.02em; }
 .hero-role { margin-top: .75rem; color: var(--navy); font-size: clamp(1.3rem, 1.1rem + .9vw, 1.75rem); font-weight: 600; line-height: 1.25; }
 .hero-more { color: var(--navy); font-size: clamp(1.1rem, 1rem + .5vw, 1.3rem); font-weight: 600; line-height: 1.35; }
+.hero-more span { display: inline-block; margin-top: .6rem; padding: .25rem .75rem; border-radius: 4px; background: var(--navy); color: #fff; }
 .hero-pitch { max-width: 42rem; margin-top: 1.25rem; }
 .hero-pitch + .hero-pitch { margin-top: .8rem; }
 .portrait { position: relative; aspect-ratio: 1; margin-block: 2.5rem; border: 8px solid #fff; border-radius: 50%; overflow: hidden; background: linear-gradient(#f7fafb, #c9dadf); box-shadow: 0 0 0 3px var(--accent); }
@@ -58,6 +59,8 @@ h3 { font-size: 1.25rem; }
 .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
 .button { padding: .7rem 1.4rem; border: 2px solid var(--navy); border-radius: 4px; background: var(--navy); color: #fff; font-weight: 600; text-decoration: none; }
 .button:hover { background: var(--accent); border-color: var(--accent); }
+.button-main { border-color: var(--amber); background: var(--amber); color: var(--navy); }
+.button-main:hover { border-color: var(--navy); background: var(--navy); color: #fff; }
 .button-outline { background: transparent; color: var(--navy); }
 .button-outline:hover { background: var(--navy); border-color: var(--navy); color: #fff; }
 
@@ -67,10 +70,10 @@ h3 { font-size: 1.25rem; }
 .facts { border-top: 3px solid var(--accent); }
 .facts div { padding: .8rem 0; border-bottom: 1px solid var(--line); }
 dt { color: var(--muted); font-size: 1rem; }
-.facts dd { color: var(--navy); font-weight: 600; }
+.facts dd { color: var(--accent); font-size: 1.125rem; font-weight: 600; }
 
 /* Healthcare procurement */
-.healthcare { background: var(--navy); color: #e3edf3; }
+.healthcare { background: var(--accent); color: #eef8f9; }
 .healthcare h2, .healthcare h3 { color: #fff; }
 .healthcare-row { display: grid; grid-template-columns: 1fr 1.7fr; gap: 2rem clamp(2rem, 5vw, 4.5rem); }
 .duties { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
@@ -88,14 +91,21 @@ dt { color: var(--muted); font-size: 1rem; }
 .job li + li { margin-top: .5rem; }
 .job li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
 
+.job-current { padding: 1.75rem clamp(1.1rem, 2.5vw, 2rem); margin-bottom: 1rem; border: 2px solid var(--accent); border-radius: 8px; background: #fff; }
+.job-current + .job { border-top: 0; }
+.tag { display: inline-block; margin-left: .4rem; padding: .15rem .6rem; border-radius: 4px; background: var(--amber); color: var(--navy); font-size: 1rem; vertical-align: .1em; }
+strong { color: var(--navy); font-weight: 600; }
+
 /* Skills, with equipment drawings */
 .skills { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
 .skill { display: grid; align-content: start; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
 .skill-art { display: grid; place-items: center; padding: 1.25rem 1rem; background: var(--tint); }
 .skill-art svg { width: 100%; max-width: 15rem; fill: none; stroke-linejoin: round; stroke-linecap: round; }
 .skill-text { padding: 1.4rem 1.4rem 1.6rem; }
+.skill h3 { color: var(--accent); }
 .skill ul { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .9rem; }
 .skill li { padding: .3rem .7rem; border-radius: 4px; background: var(--tint); color: var(--navy); font-weight: 500; font-size: 1rem; line-height: 1.35; }
+.skill .key { background: var(--accent); color: #fff; }
 .n { fill: var(--navy); } .t { fill: var(--accent); } .p { fill: var(--pale); } .w { fill: #fff; } .y { fill: var(--amber); } .g { fill: #b4c6ce; }
 .ln, .lt, .lw, .ly, .lp { stroke-width: 3; }
 .ln { stroke: var(--navy); } .lt { stroke: var(--accent); } .lw { stroke: #fff; } .ly { stroke: var(--amber); } .lp { stroke: var(--amber); stroke-width: 8; }
@@ -111,8 +121,8 @@ dt { color: var(--muted); font-size: 1rem; }
 .footer a:not(.button) { color: #fff; text-underline-offset: .2em; }
 .footer-row { display: grid; grid-template-columns: 1.5fr 1.2fr auto; gap: 2rem clamp(2rem, 6vw, 5rem); }
 .footer .actions { margin-top: 1.25rem; }
-.button-light { border-color: #fff; background: #fff; color: var(--navy); }
-.button-light:hover, .button-line:hover { border-color: var(--amber); background: var(--amber); color: var(--navy); }
+.button-light { border-color: var(--amber); background: var(--amber); color: var(--navy); }
+.button-light:hover, .button-line:hover { border-color: #fff; background: #fff; color: var(--navy); }
 .button-line { border-color: #fff; background: transparent; }
 .contact-list { display: grid; gap: .8rem; align-content: start; }
 .contact-list dt { color: #a9c0ce; }
@@ -134,6 +144,7 @@ dt { color: var(--muted); font-size: 1rem; }
   .about-row, .education, .footer-row { grid-template-columns: 1fr; }
   .footer-links { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
   .job { grid-template-columns: 1fr; padding-block: 1.5rem; }
+  .tag { margin-left: 0; }
   .job-meta { display: flex; flex-wrap: wrap; gap: 0 1rem; }
 
   .menu-button { display: block; padding: .5rem .9rem; border: 1px solid var(--navy); border-radius: 4px; background: #fff; color: var(--navy); font: 600 1rem "Barlow", sans-serif; cursor: pointer; }
